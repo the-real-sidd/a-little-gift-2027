@@ -1,0 +1,40 @@
+/* Section 3. The camera is a 320px-wide drawing, scaled to the screen by js/camera.js. */
+#camera{background:linear-gradient(#f29b7e,#ffe4b0 70%)}
+#camera>*{position:absolute}
+#camera .sky,#camera .table{inset:0;width:100%;height:100%;overflow:visible}
+.cam{--cur:0;left:0;top:0;width:320px;height:370px;transform-origin:0 0}
+.cam>*,.kick>*{position:absolute}
+.part{inset:0;width:320px;height:370px;overflow:visible;pointer-events:none}
+.kick{inset:0;transform-origin:50% 95%;transition:transform .12s ease-out}
+.press .kick{transform:scale(.988) rotate(-.3deg)}
+.shutter{transition:transform .1s}.press .shutter{transform:translateY(7px)}
+.counter{font:400 16px var(--title);fill:#ffd88f}.plate{font:400 18px var(--title);fill:var(--rasp-d)}
+
+.film{top:100px;height:204px;overflow:hidden}
+.strip{position:absolute;top:0;left:0;height:100%;transition:transform .48s cubic-bezier(.45,.05,.25,1)}
+.rewind .strip{transition:transform .95s cubic-bezier(.6,0,.3,1)}
+.cam.drag .strip,.cam.still *{transition:none!important}
+.film .strip{transform:translateX(calc(var(--x0) - var(--cur)*184px))}
+.film .strip::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--pad)*-1);width:calc(var(--pad)*2 + 1104px);
+  background:repeating-linear-gradient(90deg,#ffe4b0 0 11px,#3a1420 11px 23px) 0 5px/auto 8px repeat-x,repeating-linear-gradient(90deg,#ffe4b0 0 11px,#3a1420 11px 23px) 0 191px/auto 8px repeat-x,#3a1420}
+.frame{position:absolute;top:0;left:calc(var(--n)*184px);width:168px;height:168px}
+.film .frame{top:18px}
+.film .frame::after{content:"";position:absolute;inset:0;background:#3a1420;opacity:.8;transition:opacity .4s}
+.film .frame.seen::after{background:#6b2a2a;opacity:.42}
+.frame .pic{width:100%;height:100%}
+.frame>span:not(.pic){position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:15px;line-height:1;color:var(--ink)}
+
+.win{left:76px;top:118px;width:168px;height:168px;border-radius:8px;overflow:hidden;background:#1f0813;touch-action:pan-y pinch-zoom;cursor:grab}
+.win .strip{transform:translateX(calc(var(--cur)*-184px))}
+.drag .win{cursor:grabbing}
+.blade{position:absolute;left:50%;top:50%;width:320px;height:140px;margin-left:-160px;transform-origin:50% 0;background:#2a0c1f;border-top:2.5px solid #6d3350;transform:rotate(var(--a)) translateY(124px);transition:transform .22s ease-out;pointer-events:none}
+.blade:nth-child(odd){background:#35122a}
+.shut .blade{transform:rotate(calc(var(--a) + 38deg)) translateY(40px);transition:transform .17s ease-in}
+.glare{position:absolute;inset:0;background:linear-gradient(135deg,#ffffff26 0 30%,transparent 30%);pointer-events:none}
+.trigger{left:226px;top:0;width:68px;height:52px}
+.flash{left:-47px;top:-239px;width:620px;height:620px;border-radius:50%;background:radial-gradient(closest-side,#fff,#fffbe6eb 22%,#fff3c400);opacity:0;pointer-events:none}
+.flash svg{position:absolute;left:175px;top:175px;width:270px}
+
+.cap{margin:0;display:grid;place-content:center;text-align:center;color:var(--cream);line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
+.snap{left:50%;translate:-50% 0;background:var(--rasp);color:var(--cream);box-shadow:0 4px 0 #5e0a22;white-space:nowrap}
+.snap:active{box-shadow:0 1px 0 #5e0a22}

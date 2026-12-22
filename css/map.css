@@ -1,0 +1,54 @@
+/* Section 4: the map, and the three pages on top of it */
+#map{background:#c0406a}
+.zoom{position:absolute;inset:0}
+.mapbox,.pgbox{position:absolute;left:0;top:0;transform-origin:0 0}
+.mapbox>*,.pgbox>*{position:absolute;margin:0}
+.paper,.pgbox>svg{inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.maptitle{display:grid;place-content:center;text-align:center;white-space:nowrap;font:400 27px/1 var(--title);color:var(--cream)}
+.mapcue{display:grid;place-content:center;text-align:center;font:400 30px/1.15 var(--title);color:var(--cream);text-wrap:balance}
+.mapcue.done{font-family:var(--hand)}
+.flow{animation:flow 5s linear infinite}@keyframes flow{to{stroke-dashoffset:-76}}
+
+.spot{border-radius:18px}.spot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.spot:focus-visible{outline-color:var(--rasp-d)}
+.pl{font:400 17px var(--title);fill:var(--rasp-d)}
+.pa{fill:var(--rasp)}.pb{fill:var(--rasp-d)}.been .pa{fill:#d99a3d}.been .pb{fill:#b9782c}
+.hop{animation:hop 1.1s cubic-bezier(.3,0,.5,1) calc(var(--n)*-.35s) infinite alternate}.been .hop{animation:none}
+@keyframes hop{0%,25%{transform:none}100%{transform:translateY(-9px)}}
+.spot:active svg{transform:scale(.96)}
+.stamp{fill:none;stroke:#7a2a6b;opacity:0}.stamp .ink0{stroke:none;fill:#ffe3b8;opacity:.72}.stamp text{font:400 13px var(--title);fill:#7a2a6b;stroke:none}
+.been .stamp{opacity:.88}.fresh .stamp{animation:thump .42s cubic-bezier(.4,0,.7,1) both}
+@keyframes thump{from{opacity:0;transform:scale(2.6) rotate(16deg)}80%{opacity:1;transform:scale(.92)}to{opacity:.88;transform:none}}
+
+.lastroad,.nextspot{visibility:hidden}.all .lastroad,.all .nextspot{visibility:visible}.all .hintroad{opacity:0}
+.pen{stroke-dasharray:1.02 1.02}
+.draw .pen{animation:pen 1.3s ease-in-out both}@keyframes pen{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
+.draw .nextspot{animation:nextpop .6s cubic-bezier(.3,1.6,.5,1) 1.2s both}@keyframes nextpop{from{opacity:0;transform:scale(.2)}}
+.bigheart{transform-origin:0 -40px;animation:beat 1.3s ease-in-out infinite}
+
+/* The pages. #place sits below the photo viewer. */
+#place{z-index:28;background:#4d1530}
+.pg{position:absolute;inset:0;overflow:hidden}
+.shots{inset:0}
+.shot{position:absolute;transition:scale .18s}.shot:active{scale:.96}
+@media(hover:hover){.shot:hover{scale:1.03;z-index:2}}
+.shot .fr{position:absolute;inset:0;pointer-events:none}.shot .frame{position:absolute;left:0;top:0;overflow:visible;width:100%;height:100%}
+.movies .shot .frame{height:auto}
+.shot .cut{position:absolute;inset:0;overflow:hidden}.shot .pic{width:100%;height:100%}
+.shot .name{position:absolute;left:0;right:0;bottom:7px;text-align:center;line-height:1.1;color:var(--ink)}
+.pgtitle{display:grid;place-content:center;text-align:center;white-space:nowrap;font:400 42px/1.05 var(--title)}
+.pgmsg{display:grid;place-content:center;text-align:center;line-height:1.35;text-wrap:balance;white-space:pre-line;overflow-wrap:break-word}
+.pgmsg.left{place-content:center start;text-align:left}
+.blinkA{animation:blinkb .9s steps(1) infinite}.blinkB{animation:blinkb .9s steps(1) -.45s infinite}@keyframes blinkb{50%{opacity:.35}}
+.shimmer{animation:shimmer 3.4s ease-in-out infinite alternate}@keyframes shimmer{to{transform:translateX(16px)}}
+.kite{animation:kite 3.2s ease-in-out infinite alternate}.kite.b{animation-duration:4.1s}@keyframes kite{from{transform:rotate(-7deg)}to{transform:rotate(9deg) translateY(-5px)}}
+
+/* Arriving: curtains part, mist lifts, windows light up */
+.curt,.mist{position:absolute;pointer-events:none;display:none}.enter .curt,.enter .mist{display:block}
+.curt{top:0;bottom:0;width:52%;background:repeating-linear-gradient(90deg,#7d0f2e 0,#c0244b 22px,#7d0f2e 44px)}
+.curt.l{left:0;transform-origin:0 0;animation:partl 1.25s cubic-bezier(.6,0,.3,1) .75s both}.curt.r{right:0;transform-origin:100% 0;animation:partr 1.25s cubic-bezier(.6,0,.3,1) .75s both}
+@keyframes partl{to{transform:translateX(-101%)}}@keyframes partr{to{transform:translateX(101%)}}
+.mist{left:-30%;width:160%;height:62%;background:radial-gradient(closest-side,#fff8f2 30%,#fff8f200);animation:lift 1.6s ease-in .55s both}
+.mist.a{top:-14%}.mist.b{top:24%;animation-delay:.68s}.mist.c{top:58%;animation-delay:.8s}
+@keyframes lift{to{opacity:0;transform:translateY(-22%) scale(1.15)}}
+.jaipur.enter .cut::after{content:"";position:absolute;inset:0;background:#5a1f3f;animation:lamp .5s ease-out calc(.75s + var(--n)*.24s) both}@keyframes lamp{to{opacity:0}}

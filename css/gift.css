@@ -1,0 +1,77 @@
+/* Section 1. js/gift.js measures the screen and sets the --variables. */
+#gift{--k:1;background:linear-gradient(#ee94a5,#ffd9c4 72%)}
+#gift>*{position:absolute}
+#gift .sky,#gift .table{inset:0;width:100%;height:100%;overflow:visible}
+#gift .table{z-index:1}
+#gift .rib{transition:opacity calc(var(--k)*600ms) ease}
+#gift .rib.b,#gift.open .rib.a{opacity:0}#gift.open .rib.b{opacity:1;transition-delay:calc(var(--k)*500ms)}
+.thread{top:0;transform-origin:50% 0;animation:swing 5s ease-in-out infinite alternate}
+.thread svg{display:block;overflow:visible}
+@keyframes swing{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+
+/* Every box layer shares one position, so they move as a single object */
+.bx{left:0;top:0;width:var(--W);height:var(--W);transform-origin:0 0;transform:translate(var(--cx),var(--cy));pointer-events:none}
+.bx svg{display:block;width:100%;height:100%;overflow:visible}
+.open .bx{transform:translate(var(--ox),var(--oy)) scale(var(--os))}
+.open .bx,.open .table{transition:transform calc(var(--k)*850ms) cubic-bezier(.5,0,.2,1) calc(var(--k)*350ms)}
+.open .table{transform:translateY(var(--dt))}
+.shade{z-index:1}.inside{z-index:3;visibility:hidden}.light{z-index:4;opacity:0}.front{z-index:6}.lidw{z-index:7}
+.open .inside{visibility:visible}
+.sway{height:100%;transform-origin:52% 90%}
+.sway.idle{animation:sway 2.6s ease-in-out infinite alternate}
+@keyframes sway{from{rotate:-1.1deg}to{rotate:1.1deg}}
+.lidshadow{transition:opacity calc(var(--k)*200ms) linear calc(var(--k)*450ms)}.open .lidshadow{opacity:0}
+
+.open .light{animation:light calc(var(--k)*900ms) ease-out calc(var(--k)*750ms) both}
+@keyframes light{from{opacity:0}to{opacity:1}}
+
+.lid{height:100%;transform-origin:0 0}
+.open .lid{animation:lid calc(var(--k)*1050ms) cubic-bezier(.4,0,.3,1) calc(var(--k)*380ms) both}
+.open .lidw{animation:behind calc(var(--k)*1050ms) linear calc(var(--k)*380ms) both}
+@keyframes lid{
+  0%{transform:translate(0,0) translate(50%,39.06%) rotate(0deg) translate(-50%,-39.06%) scale(1)}
+  12%{transform:translate(0,1.5%) translate(50%,39.06%) rotate(0deg) translate(-50%,-39.06%) scale(1)}
+  52%{transform:translate(34%,-46%) translate(50%,39.06%) rotate(-14deg) translate(-50%,-39.06%) scale(.92)}
+  100%{transform:translate(61.25%,36.25%) translate(50%,39.06%) rotate(38deg) translate(-50%,-39.06%) scale(.82)}}
+@keyframes behind{0%,62%{z-index:7}63%,100%{z-index:2}}
+.loopL,.loopR,.tag{transform-box:view-box;transform-origin:165px 106px}
+.open .loopL{animation:looseL calc(var(--k)*520ms) ease-in-out both}
+.open .loopR{animation:looseR calc(var(--k)*520ms) ease-in-out both}
+@keyframes looseL{45%{transform:rotate(-13deg) scale(.9)}}
+@keyframes looseR{45%{transform:rotate(13deg) scale(.9)}}
+.open .tag{animation:tagoff calc(var(--k)*420ms) ease-in both}
+@keyframes tagoff{to{transform:translateY(46px) rotate(16deg);opacity:0}}
+
+.cue{left:0;right:0;top:var(--cue);text-align:center;font:400 var(--cuesize)/1 var(--title);color:var(--cream);z-index:8;pointer-events:none;transform:translateY(-50%);transition:opacity .25s}
+.cue span{display:inline-block;animation:pulse 1.7s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.open .cue{opacity:0}
+.tapbox{z-index:9;left:50%;translate:-50% 0;width:max(var(--W),260px);top:var(--cy);bottom:0;border-radius:24px}
+.tapbox:focus-visible{outline-offset:-10px}
+.open .tapbox{display:none}
+
+.photo{left:0;top:0;z-index:5;width:var(--w);visibility:hidden;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) rotate(var(--r))}
+.open .photo{visibility:visible;animation:pop calc(var(--k)*820ms) cubic-bezier(.2,1.25,.4,1) calc(var(--k)*(950ms + var(--i)*140ms)) both}
+@keyframes pop{0%{opacity:0;transform:translate(calc(var(--mx) - 50%),calc(var(--my) - 50%)) rotate(0deg) scale(.08)}18%{opacity:1}
+  100%{opacity:1;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) rotate(var(--r)) scale(1)}}
+.print{display:block;background:var(--paper);padding:7px 7px 0;box-shadow:0 7px 14px #6b173540;transition:scale .18s}
+.photo:active .print{scale:.96}
+@media(hover:hover){.photo:hover .print{scale:1.05}.photo:hover{z-index:6}}
+.settled .print{animation:bob calc(3s + var(--i)*.35s) ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-6px)}}
+.print .pic{display:block;aspect-ratio:4/5}
+.print .label{display:block;height:28px;font-size:min(14px,calc(var(--w)*.12));line-height:30px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.print .seen{position:absolute;right:-10px;top:-10px;width:30px;height:30px;overflow:visible;fill:var(--rasp);stroke:var(--paper);stroke-width:2;scale:0;transition:scale .35s cubic-bezier(.3,1.8,.5,1)}
+.photo.done .seen{scale:1}
+
+.foot{z-index:10;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:center;height:56px;pointer-events:none}
+.wide .foot{justify-content:flex-end;right:36px;bottom:max(28px,env(safe-area-inset-bottom))}
+.foot .hint{font-size:22px;color:var(--cream);animation:arrive .5s both}
+.foot .pill{pointer-events:auto;animation:nextin .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes nextin{from{opacity:0;scale:.6}}
+
+/* Calm version: no movement, just the finished picture */
+@media(prefers-reduced-motion:reduce){
+  .open .lid{transform:translate(61.25%,36.25%) translate(50%,39.06%) rotate(38deg) translate(-50%,-39.06%) scale(.82)}
+  .open .lidw{z-index:2}.open .light{opacity:1}.open .tag{opacity:0}
+}

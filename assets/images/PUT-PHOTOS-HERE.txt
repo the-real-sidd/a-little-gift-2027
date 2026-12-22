@@ -1,0 +1,14 @@
+Put your photos in this folder, using these exact names:
+
+Gift box:  memory_01.jpg  memory_02.jpg  memory_03.jpg  memory_04.jpg  memory_05.jpg
+Greeting card: card_01.jpg  card_02.jpg  card_03.jpg  (cropped to a square)
+Camera:        camera_01.jpg  to  camera_06.jpg  (cropped to a square)
+Map pages:     movies_01.jpg to movies_04.jpg  (movies_01 is best as a landscape photo)
+               agra_01.jpg to agra_04.jpg      jaipur_01.jpg to jaipur_04.jpg
+Final letter:  letter_01.jpg to letter_05.jpg  (in the order they happened)
+               letter_card.jpg  (the large photo inside the card)
+Last screen:  forever_01.jpg
+
+Portrait photos fit best. iPhone .HEIC photos must be saved as .jpg first.
+Until a photo is here, the site shows a drawn placeholder with its filename.
+Captions live in content.js.

@@ -1,0 +1,55 @@
+/* Countdown and celebration. js/midnight.js measures the screen and sets the --variables. */
+body[data-section=midnight]{background:#33113f}
+#midnight{color:var(--cream);background:linear-gradient(#12123c,#3b2168 50%,#a34473 82%)}
+#midnight>*{position:absolute;margin:0}
+#midnight .nsky,#midnight .nland,#midnight canvas{inset:0;width:100%;height:100%;pointer-events:none}
+.twinkle{animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.15}}
+.moon{left:var(--moonx);top:var(--moony);width:var(--moon);transition:opacity 1.2s}.moon svg{display:block}
+@keyframes beat{0%,55%,100%{transform:scale(1)}25%{transform:scale(1.16)}}
+
+.ntitle{top:var(--ty);left:0;right:0;text-align:center;font:400 var(--tf)/1.05 var(--title);white-space:nowrap;transition:opacity .7s}
+#midnight:not(.wide) .ntitle{text-align:left;left:6.700%}
+.wait{top:var(--waity);left:24px;right:24px;text-align:center;font-size:var(--waitf);line-height:1.35;text-wrap:balance;transition:opacity .7s}
+.lanterns{inset:0;pointer-events:none}
+.lan{position:absolute;width:var(--lw);rotate:calc((var(--i) - 1.5)*(var(--i) - 1.5)*1.6deg - 2deg)}
+.lan:nth-child(even){rotate:3deg}
+.lan svg{display:block;width:100%;overflow:visible}
+.lan .float{animation:float calc(3.4s + var(--i)*.5s) ease-in-out calc(var(--i)*-1.1s) infinite alternate}
+@keyframes float{from{transform:translateY(-5px) rotate(-1deg)}to{transform:translateY(6px) rotate(1.2deg)}}
+.lan .num{font:400 54px var(--title);fill:#6b1030}.lan .unit{font:700 16px var(--hand);fill:var(--rasp-d)}
+#midnight:not([data-mode=count]) :is(.moon,.ntitle,.wait){opacity:0}
+#midnight:not([data-mode=count]) .lan{transform:translateY(-125vh);visibility:hidden;transition:transform 2.3s cubic-bezier(.55,.05,.8,.5) calc(var(--i)*170ms),visibility 0s 3.2s}
+#midnight.late .lan{transition:none!important}
+
+.teddy{left:0;top:0;width:var(--dw);transform-origin:0 0;transform:translate(var(--dx),var(--dy));visibility:hidden;pointer-events:none}
+.teddy svg{display:block;width:100%;overflow:visible}
+#midnight:is([data-mode=party],[data-mode=end]) .teddy{visibility:visible}
+#midnight[data-mode=party] .teddy svg{animation:hopin .9s cubic-bezier(.3,1.5,.5,1) both;transform-origin:50% 95%}
+@keyframes hopin{from{transform:translateY(60%) scale(.2);opacity:0}40%{opacity:1}}
+#midnight[data-mode=end] .teddy{transform:translate(var(--ex),var(--ey)) scale(var(--es));transition:transform .9s cubic-bezier(.4,0,.2,1)}
+#midnight.late[data-mode=end] .teddy{transition:none}
+.bounce,.wave,.beat,.eyes{transform-box:view-box}
+.bounce{transform-origin:120px 262px;animation:bounce 1.1s ease-in-out infinite alternate}
+@keyframes bounce{from{transform:scale(1.02,.98)}to{transform:translateY(-7px) scale(.99,1.02)}}
+.wave{transform-origin:184px 142px;animation:wave .55s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-7deg)}to{transform:rotate(15deg)}}
+.beat{transform-origin:118px 205px;animation:beat 1.3s ease-in-out infinite}
+.eyes{transform-origin:120px 78px;animation:blink 4.2s linear infinite}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97.500%{transform:scaleY(.1)}}
+
+.say{top:var(--sayy);height:var(--sayh);left:24px;right:24px;display:grid;place-items:center;text-align:center}
+.say p{grid-area:1/1;margin:0;font:400 var(--mid)/1.15 var(--title);text-wrap:balance;text-shadow:0 2px 14px #1a1046}
+.say p.big{font-size:var(--big);line-height:1.05}
+#midnight[data-mode=party]{cursor:pointer}
+
+.fin{inset:0;display:none;text-align:center}
+[data-mode=end] .fin{display:block}
+.fin>*{position:absolute;margin:0;animation:finin .9s ease-out both}
+@keyframes finin{from{opacity:0;translate:0 18px}}
+.fin h2{top:var(--endy);left:24px;right:24px;font:400 var(--endf)/1.08 var(--title);text-wrap:balance;text-shadow:0 2px 14px #1a1046;animation-delay:.3s}
+.fphoto{left:var(--px);top:var(--py);width:var(--pw);background:var(--paper);color:var(--ink);padding:8px 8px 0;transform:rotate(-4deg);box-shadow:0 8px 16px #14082e66;animation-delay:.9s!important}
+.fphoto .pic{aspect-ratio:12/13}.fphoto .label{display:block;height:30px;font-size:min(14px,calc(var(--pw)*.1));line-height:31px;white-space:nowrap;overflow:hidden}
+.fin p{top:var(--texty);left:24px;right:24px;max-width:700px;margin-inline:auto;font-size:var(--textf);line-height:1.4;text-wrap:balance;text-shadow:0 1px 8px #33113f;animation-delay:1.6s}
+.fin .pill{top:var(--btny);left:50%;translate:-50% 0;animation:btnin .8s ease-out 2.6s both}
+@keyframes btnin{from{opacity:0}}

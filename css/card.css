@@ -1,0 +1,43 @@
+/* Section 2. js/card.js measures the screen and sets the --variables. */
+#card{background:linear-gradient(#f29a94,#ffe0bd 72%)}
+#card>*{position:absolute}
+#card .sky,#card .table{inset:0;width:100%;height:100%;overflow:visible}
+.stand{left:calc(50% - var(--W)/2);top:var(--cy);width:var(--W);aspect-ratio:3/4;pointer-events:none}
+.stand .flat{position:absolute;inset:0}.stand svg{display:block;width:100%;height:100%;overflow:visible}
+.lean{position:absolute;inset:0;transform-origin:50% 97%;perspective:1100px;animation:leanin 3s ease-in-out infinite alternate;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+@keyframes leanin{from{rotate:-.8deg}to{rotate:.8deg}}
+.covertitle{position:absolute;left:15.300%;right:20.700%;top:14.500%;height:16.500%;display:grid;place-content:center;text-align:center;font:400 24px/1.12 var(--title);color:var(--rasp)}
+.cover{transform-origin:4.700% 50%;transition:transform .55s cubic-bezier(.4,0,.3,1);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.band{transition:transform .4s ease-out .15s,opacity .3s .15s}.posy{transition:opacity .3s}
+.cl,.cr{transform-box:fill-box;transition:transform .3s ease-out .25s}.cl{transform-origin:100% 90%}.cr{transform-origin:0 90%}
+/* Opening: the bow slips loose, the ribbon falls, the cover swings open */
+.opening .lean{transform:translateY(-4%) scale(1.1);transition-delay:.3s}
+.opening .cl,.opening .cr{transform:scale(.12);transition:transform .32s ease-in}
+.opening .band{transform:translateY(20%) rotate(4deg);opacity:0;transition:transform .4s ease-in .26s,opacity .28s ease-in .36s}
+.opening .posy{opacity:0;transition-delay:.35s}
+.opening .cover{transform:rotateY(-125deg);transition-duration:.75s;transition-delay:.45s}
+#card .cue{transition:opacity .25s}
+#card.opening .cue,#card.read .cue{opacity:0}
+
+#book .desk{position:absolute;inset:0;touch-action:pan-y pinch-zoom;cursor:grab}
+#book.drag .desk{cursor:grabbing}
+.leafs{position:absolute;transform-origin:0 0;perspective:1700px;perspective-origin:50% 45%}
+.under,.page{position:absolute;inset:0}
+.under{background:#ead2bd;transform:translate(8px,7px) rotate(1.1deg);box-shadow:0 4px 10px #1d051266;transition:opacity .4s}
+.page{color:var(--ink);box-shadow:0 12px 26px #1d051299;transform-origin:0 50%;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .8s cubic-bezier(.45,.1,.45,.95),visibility 0s}
+.page.turned{transform:rotateY(-108deg);visibility:hidden;transition:transform .8s cubic-bezier(.45,.1,.45,.95),visibility 0s .8s}
+#book.drag .page{transition:none;visibility:visible}#book.still *{transition:none!important}
+.page>*{position:absolute;margin:0}
+.page .art{inset:0;width:100%;height:100%;overflow:hidden}
+.page h2{font:400 30px/1.08 var(--title);color:var(--rasp);white-space:nowrap;overflow:hidden}
+.page .msg{white-space:pre-line;overflow-wrap:break-word;overflow:hidden}
+.page.center :is(h2,.msg){text-align:center}.page.center .msg{text-wrap:balance}
+.bphoto{background:var(--paper);padding:7px 7px 0;box-shadow:0 5px 12px #6b173545}
+.bphoto .pic{aspect-ratio:1}.bphoto .label{display:block;height:28px;font-size:14px;line-height:30px;text-align:center;white-space:nowrap;overflow:hidden}
+.tapeslot{position:absolute;left:50%;top:0}.tape{position:absolute;display:block}
+.page:not(.on) .pop{opacity:0}
+.page.on .pop{animation:popart .5s cubic-bezier(.3,1.5,.5,1) calc(var(--d,.3s) + var(--n,0)*65ms) both}
+.page.on .bphoto.pop{animation-name:popphoto}
+.pop:not(.bphoto){transform-box:fill-box;transform-origin:50% 50%}.pop.grow{transform-origin:50% 100%}
+@keyframes popart{from{opacity:0;transform:scale(.2)}}
+@keyframes popphoto{from{opacity:0;scale:.82}}
